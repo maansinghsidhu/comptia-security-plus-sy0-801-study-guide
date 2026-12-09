@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompTIA Security+ (SY0-801) Free 15-Question Diagnostic Quiz</title>
+  <meta name="description" content="Free 15-question CompTIA Security+ (SY0-801 / V8) diagnostic practice quiz with instant option-by-option explanations and 5-domain score breakdown." />
+  <meta property="og:title" content="CompTIA Security+ (SY0-801) Free 15-Question Diagnostic Quiz" />
+  <meta property="og:description" content="Test your SY0-801 readiness across all 5 official domains including Objective 2.6 AI Security." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-elev: #121824;
+      --bg-card: #161e2e;
+      --border: #243047;
+      --text: #e6edf7;
+      --muted: #94a3b8;
+      --accent: #00d1ff;
+      --accent-soft: rgba(0, 209, 255, 0.12);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #132238 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 860px; margin: 0 auto; padding: 20px 16px 64px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 0 24px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1rem; }
+    .brand-badge {
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(0,209,255,0.35);
+      padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .topbar-links { display: flex; gap: 16px; font-size: 0.88rem; color: var(--muted); }
+    .topbar-links a { color: var(--muted); }
+    .topbar-links a:hover { color: var(--accent); }
+    .card {
+      background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .hidden { display: none !important; }
+    .hero-eyebrow {
+      display: inline-block; background: var(--accent-soft); color: var(--accent);
+      padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(1.6rem, 4vw, 2.25rem); line-height: 1.2; margin-bottom: 12px; }
+    .lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px; margin-bottom: 26px;
+    }
+    .stat-box {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; text-align: center;
+    }
+    .stat-val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .domain-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .pill {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 12px; font-size: 0.82rem; color: #cbd5e1;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--accent); color: #05131c; font-weight: 700; font-size: 0.98rem;
+      border: none; border-radius: 10px; padding: 13px 24px; cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); text-decoration: none; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+    .btn-secondary {
+      background: var(--bg-card); color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-green { background: var(--green); color: #041d14; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    /* Quiz screen */
+    .quiz-meta {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 14px; flex-wrap: wrap; font-size: 0.88rem; color: var(--muted);
+    }
+    .domain-tag {
+      background: var(--accent-soft); color: var(--accent); border: 1px solid rgba(0,209,255,0.3);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    }
+    .type-tag {
+      background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.35);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+    }
+    .progress-track {
+      width: 100%; height: 8px; background: #1e293b; border-radius: 999px;
+      overflow: hidden; margin-bottom: 22px;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--green));
+      width: 0%; transition: width 0.25s ease;
+    }
+    .question-text { font-size: 1.12rem; font-weight: 600; margin-bottom: 18px; color: #f8fafc; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+    .option-btn {
+      display: flex; align-items: flex-start; gap: 12px; width: 100%; text-align: left;
+      background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 11px;
+      padding: 14px 16px; color: var(--text); font-size: 0.96rem; cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: #1a2438; }
+    .option-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .option-btn.correct { border-color: var(--green); background: var(--green-soft); }
+    .option-btn.wrong { border-color: var(--red); background: var(--red-soft); }
+    .option-btn:disabled { cursor: default; }
+    .opt-key {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.82rem; color: var(--muted);
+    }
+    .option-btn.selected .opt-key { background: var(--accent); color: #05131c; border-color: var(--accent); }
+    .option-btn.correct .opt-key { background: var(--green); color: #041d14; border-color: var(--green); }
+    .option-btn.wrong .opt-key { background: var(--red); color: #fff; border-color: var(--red); }
+
+    .feedback-box {
+      margin-top: 18px; padding: 18px; border-radius: 12px;
+      background: #101725; border: 1px solid var(--border);
+    }
+    .feedback-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 8px; margin-bottom: 10px; font-weight: 700;
+    }
+    .feedback-header.ok { color: var(--green); }
+    .feedback-header.bad { color: var(--red); }
+    .fw-badge {
+      font-size: 0.75rem; background: rgba(255,255,255,0.06); color: #cbd5e1;
+      padding: 3px 9px; border-radius: 999px; font-weight: 600;
+    }
+    .overall-exp { font-size: 0.93rem; color: #dbe5f3; margin-bottom: 12px; }
+    .opt-exp-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.88rem; color: var(--muted); }
+    .opt-exp-list li { padding-left: 10px; border-left: 2px solid var(--border); }
+    .opt-exp-list li.is-correct { border-left-color: var(--green); color: #d1fae5; }
+
+    /* Results screen */
+    .score-hero {
+      display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: center;
+      margin-bottom: 26px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 600px) { .score-hero { grid-template-columns: 1fr; text-align: center; } .score-ring { margin: 0 auto; } }
+    .score-ring {
+      width: 148px; height: 148px; border-radius: 50%;
+      background: conic-gradient(var(--accent) var(--pct, 0%), #1e293b 0%);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .score-ring-inner {
+      width: 120px; height: 120px; border-radius: 50%; background: var(--bg-elev);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .score-pct { font-size: 1.9rem; font-weight: 800; line-height: 1; }
+    .score-sub { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+    .verdict-badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .verdict-pass { background: var(--green-soft); color: var(--green); }
+    .verdict-close { background: var(--amber-soft); color: var(--amber); }
+    .verdict-low { background: var(--red-soft); color: var(--red); }
+
+    .domain-breakdown { display: flex; flex-direction: column; gap: 14px; margin: 18px 0 26px; }
+    .dom-row { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 13px 15px; }
+    .dom-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; margin-bottom: 7px; gap: 8px; }
+    .dom-bar { height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .dom-fill { height: 100%; border-radius: 999px; }
+
+    .cta-card {
+      background: linear-gradient(135deg, rgba(0,209,255,0.12), rgba(16,185,129,0.10));
+      border: 1.5px solid rgba(0,209,255,0.45); border-radius: var(--radius);
+      padding: 24px; margin: 24px 0;
+    }
+    .cta-card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+    .cta-card p { color: #cbd5e1; font-size: 0.94rem; margin-bottom: 16px; }
+    .coupon-pill {
+      display: inline-block; background: rgba(16,185,129,0.2); color: #6ee7b7;
+      border: 1px dashed var(--green); padding: 4px 11px; border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; margin-bottom: 14px;
+    }
+    .companion-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; margin-top: 20px; display: flex; justify-content: space-between;
+      align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+    .review-item {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+      padding: 16px; margin-top: 12px;
+    }
+    .footer {
+      text-align: center; color: var(--muted); font-size: 0.82rem; margin-top: 36px;
+      padding-top: 18px; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-badge">SY0-801</span>
+        <span>CompTIA Security+ Diagnostic</span>
+      </div>
+      <nav class="topbar-links">
+        <a id="nav-repo" href="https://github.com/maansinghsidhu/comptia-security-plus-sy0-801-study-guide" target="_blank" rel="noopener">Study Guide (GitHub)</a>
+        <a id="nav-companion" href="https://maansinghsidhu.github.io/comptia-cysa-plus-cs0-004-study-guide/" target="_blank" rel="noopener">CompTIA CySA+ Quiz</a>
+      </nav>
+    </header>
+
+    <!-- START SCREEN -->
+    <section id="screen-start" class="card">
+      <span class="hero-eyebrow">Free 2026 Exam Readiness Check</span>
+      <h1>CompTIA Security+ (SY0-801) 15-Question Diagnostic Quiz</h1>
+      <p class="lead">
+        Benchmark your readiness across all five official CompTIA Security+ V8 (SY0-801) domains—including the brand-new Objective 2.6 AI Security—with 15 scenario-based questions calibrated to the 750/900 passing score.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-val">15</div><div class="stat-lbl">Scenario Questions</div></div>
+        <div class="stat-box"><div class="stat-val">5</div><div class="stat-lbl">Official Domains</div></div>
+        <div class="stat-box"><div class="stat-val">~10 min</div><div class="stat-lbl">Avg. Completion</div></div>
+        <div class="stat-box"><div class="stat-val">100%</div><div class="stat-lbl">Free &amp; No Signup</div></div>
+      </div>
+      <div class="domain-pills">
+        <span class="pill">1. General Security (16%)</span>
+        <span class="pill">2. Threats &amp; AI Security (24%)</span>
+        <span class="pill">3. Security Architecture (19%)</span>
+        <span class="pill">4. Security Operations (27%)</span>
+        <span class="pill">5. Program Mgmt &amp; Oversight (14%)</span>
+      </div>
+      <div class="btn-row">
+        <button id="btn-start" class="btn">Start 15-Question Diagnostic &rarr;</button>
+        <a id="btn-study-guide" class="btn btn-secondary" href="https://github.com/maansinghsidhu/comptia-security-plus-sy0-801-study-guide" target="_blank" rel="noopener">Read SY0-801 Cheat Sheet</a>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="quiz-meta">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="q-counter" style="font-weight:700;color:var(--text);">Question 1 of 15</span>
+          <span id="q-domain" class="domain-tag"></span>
+          <span id="q-type" class="type-tag hidden">Select TWO</span>
+        </div>
+        <span id="q-timer">00:00</span>
+      </div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      <div id="q-text" class="question-text"></div>
+      <div id="options-list" class="options-list"></div>
+      <div class="btn-row">
+        <button id="btn-submit" class="btn" disabled>Check Answer</button>
+        <button id="btn-next" class="btn btn-green hidden">Next Question &rarr;</button>
+      </div>
+      <div id="feedback-box" class="feedback-box hidden"></div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="screen-results" class="card hidden">
+      <div class="score-hero">
+        <div id="score-ring" class="score-ring">
+          <div class="score-ring-inner">
+            <div id="score-pct" class="score-pct">0%</div>
+            <div id="score-raw" class="score-sub">0 / 15</div>
+          </div>
+        </div>
+        <div>
+          <span id="verdict-badge" class="verdict-badge"></span>
+          <h2 id="verdict-title" style="font-size:1.45rem;margin-bottom:6px;"></h2>
+          <p id="verdict-desc" style="color:var(--muted);font-size:0.94rem;"></p>
+          <p id="time-summary" style="color:var(--accent);font-size:0.86rem;margin-top:8px;font-weight:600;"></p>
+        </div>
+      </div>
+
+      <h3 style="font-size:1.08rem;margin-bottom:4px;">SY0-801 Domain Score Breakdown</h3>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">Focus your study time on any domain scoring below 75%.</p>
+      <div id="domain-breakdown" class="domain-breakdown"></div>
+
+      <div id="udemy-cta" class="cta-card"></div>
+
+      <div class="btn-row" style="margin-top:16px;">
+        <button id="btn-review" class="btn btn-secondary">Review All 15 Answers</button>
+        <button id="btn-copy" class="btn btn-secondary">Copy Score Summary</button>
+        <button id="btn-retake" class="btn">Retake Quiz</button>
+      </div>
+
+      <div id="companion-box" class="companion-card"></div>
+      <div id="review-container" class="hidden" style="margin-top:20px;"></div>
+    </section>
+
+    <footer class="footer">
+      Independent open-source CompTIA Security+ (SY0-801) study resource. Not affiliated with or endorsed by CompTIA, Inc.
+    </footer>
+  </div>
+
+  <script src="./config.js"></script>
+  <script>
+    const DOMAINS = [
+      "General Security Concepts",
+      "Threats, Vulnerabilities, and Attacks",
+      "Security Architecture",
+      "Security Operations",
+      "Security Program Management and Oversight"
+];
+
+    const QUESTIONS = [
+      {
+            "id": 1,
+            "domain": "General Security Concepts",
+            "type": "single",
+            "framework": "SY0-801 Domain 1.0",
+            "question": "A retail bank deploys anti-tailgating optical turnstiles and badge-enforced security vestibules at the entrance to its core settlement data center. How should these controls be classified?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "Physical and preventive controls that stop unauthorized personnel before entry",
+                        "exp": "Correct. Turnstiles and access control vestibules are physical mechanisms designed to prevent unauthorized entry before an incident occurs."
+                  },
+                  {
+                        "key": "B",
+                        "text": "Operational and corrective controls that restore normal access after an alarm",
+                        "exp": "Incorrect. Physical entry barriers prevent intrusion proactively rather than correcting damage after an event has occurred."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Managerial and deterrent controls that establish visitor escort policies",
+                        "exp": "Incorrect. Written escort policies are managerial directives, whereas physical turnstiles actively block unauthorized movement."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Technical and detective controls that log badge swipe anomalies after unauthorized entry",
+                        "exp": "Incorrect. Turnstiles are physical barriers rather than logical software controls, and they stop entry rather than merely logging it."
+                  }
+            ],
+            "correct": [
+                  "A"
+            ],
+            "overall": "CompTIA SY0-801 categorizes security controls by implementation (physical, technical, managerial, operational) and function (preventive, detective, corrective, deterrent). Physical vestibules and turnstiles physically prevent unauthorized entry."
+      },
+      {
+            "id": 2,
+            "domain": "General Security Concepts",
+            "type": "single",
+            "framework": "SY0-801 Domain 1.0",
+            "question": "A hospital network installs badge-controlled security doors that require nurses to swipe proximity cards before entering the neonatal pharmacy vault, alongside an automated log recording every swipe. How is the badge lock mechanism categorized?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "A physical and preventive control blocking unbadged entry into the vault",
+                        "exp": "Correct. Electronic door locks restrict physical access proactively before an unauthorized individual can enter the pharmacy."
+                  },
+                  {
+                        "key": "B",
+                        "text": "An operational and deterrent control posting warning stickers on cabinets",
+                        "exp": "Incorrect. Warning signage seeks to discourage intruders psychologically, whereas badge-locked doors physically prevent entry."
+                  },
+                  {
+                        "key": "C",
+                        "text": "A technical and corrective control restoring corrupted medication logs",
+                        "exp": "Incorrect. Corrective controls repair damage post-incident rather than physically preventing unauthorized room entry."
+                  },
+                  {
+                        "key": "D",
+                        "text": "A managerial and directive control defining pharmacy shift handoffs",
+                        "exp": "Incorrect. Shift handoff policies are administrative directives rather than physical hardware locking a doorway."
+                  }
+            ],
+            "correct": [
+                  "A"
+            ],
+            "overall": "Physical preventive controls such as badge-controlled doors and locks stop unauthorized personnel from accessing restricted clinical spaces before a breach occurs."
+      },
+      {
+            "id": 3,
+            "domain": "Threats, Vulnerabilities, and Attacks",
+            "type": "multi",
+            "framework": "SY0-801 Domain 2.0",
+            "question": "An investment bank deploys an AI research agent with access to authenticated brokerage APIs and internal chat tools. Which two risks under SY0-801 Objective 2.6 must engineers mitigate to prevent AI session hijacking and unverified decisions? (Choose two.)",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "Symmetric AES-GCM block cipher collisions corrupting TLS packet headers",
+                        "exp": "Incorrect. AES-GCM is a cryptographically sound authenticated cipher and is unrelated to AI agent reasoning or token scoping."
+                  },
+                  {
+                        "key": "B",
+                        "text": "BGP route hijacking redirecting transatlantic fiber trunks to another continent",
+                        "exp": "Incorrect. BGP hijacking is an internet routing infrastructure attack rather than an AI-specific security threat."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Model hallucinations producing fabricated financial citations accepted without human review",
+                        "exp": "Correct. Generative models can invent plausible yet false figures or legal citations, creating compliance and trading risks."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Physical hard-drive platter degradation inside decommissioned tape vaults",
+                        "exp": "Incorrect. Media wear affects archival hardware reliability rather than runtime AI agent security or output validity."
+                  },
+                  {
+                        "key": "E",
+                        "text": "Cross-context agent session hijacking where injected prompts reuse active OAuth tokens",
+                        "exp": "Correct. When AI agents share persistent sessions across untrusted inputs, prompt injection can abuse authenticated API tokens."
+                  }
+            ],
+            "correct": [
+                  "C",
+                  "E"
+            ],
+            "overall": "Objective 2.6 highlights both AI session/tool hijacking (where compromised prompts abuse active authenticated agent contexts) and hallucinations (confident yet fabricated outputs requiring verification)."
+      },
+      {
+            "id": 4,
+            "domain": "Threats, Vulnerabilities, and Attacks",
+            "type": "single",
+            "framework": "SY0-801 Domain 2.0",
+            "question": "A hospital deploys an AI clinical documentation assistant that reads patient intake portals and drafts chart summaries. A malicious user types hidden instructions inside a web intake form telling the assistant to append a deceptive insurance billing override to the doctor's note. Which attack occurred?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "DNS cache poisoning redirecting the patient portal to an external domain",
+                        "exp": "Incorrect. Name resolution functioned normally; the compromise occurred inside the LLM's prompt context window."
+                  },
+                  {
+                        "key": "B",
+                        "text": "A buffer overflow corrupting heap memory pointers inside the web patient intake server",
+                        "exp": "Incorrect. No memory corruption occurred; the language model obeyed natural-language instructions embedded in user input."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Training data poisoning performed prior to vendor model release",
+                        "exp": "Incorrect. The attacker never touched the vendor's pre-training dataset; they exploited untrusted runtime text inside an intake form."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Indirect prompt injection hidden inside untrusted patient intake fields",
+                        "exp": "Correct. Concealing directives inside external form data processed by an LLM hijacks downstream clinical note generation."
+                  }
+            ],
+            "correct": [
+                  "D"
+            ],
+            "overall": "Under SY0-801 Objective 2.6, indirect prompt injection embeds adversarial instructions inside external data (intake forms, emails, records) that an AI model processes alongside trusted system prompts."
+      },
+      {
+            "id": 5,
+            "domain": "Threats, Vulnerabilities, and Attacks",
+            "type": "single",
+            "framework": "SY0-801 Domain 2.0",
+            "question": "An e-commerce marketplace deploys an LLM shopping assistant that summarizes verified buyer reviews via Retrieval-Augmented Generation (RAG). Threat analysts discover a hidden white-font instruction inside a merchant's product listing that causes the assistant to tell shoppers to enter payment details on an external lookalike URL. Which AI security threat is occurring?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "Model weight inversion targeting historical customer training records",
+                        "exp": "Incorrect. Model inversion reconstructs sensitive training features from model outputs rather than injecting malicious instructions through retrieved content."
+                  },
+                  {
+                        "key": "B",
+                        "text": "Indirect prompt injection embedding hidden instructions inside retrieved listing content",
+                        "exp": "Correct. Hidden instructions embedded in external product listings are ingested by the RAG pipeline and hijack the LLM's behavior during inference."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Adversarial evasion subtly altering product image pixel arrays at checkout",
+                        "exp": "Incorrect. Adversarial evasion perturbs inputs to misclassify items, whereas this attack embeds hidden text commands inside retrieved listing data."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Training data poisoning corrupting the base foundation model parameters",
+                        "exp": "Incorrect. Data poisoning alters the training dataset before deployment, whereas this attack manipulates runtime RAG context without changing model weights."
+                  }
+            ],
+            "correct": [
+                  "B"
+            ],
+            "overall": "Under SY0-801 Objective 2.6 (AI Security), indirect prompt injection occurs when attackers hide adversarial instructions inside external data sources\u2014such as web pages, reviews, or RAG documents\u2014that an LLM reads and executes during inference."
+      },
+      {
+            "id": 6,
+            "domain": "Threats, Vulnerabilities, and Attacks",
+            "type": "single",
+            "framework": "SY0-801 Domain 2.0",
+            "question": "An offshore wind farm operator uses an autonomous drone vision model to inspect turbine blades for hairline structural cracks and lightning damage. A saboteur places subtle reflective decals on damaged blades that look benign to ground crews yet cause the vision classifier to report normal blade integrity. Which AI attack occurred?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "Adversarial evasion using physical decals to deceive the blade classifier at inference",
+                        "exp": "Correct. Physical patches or subtle input perturbations trick deployed computer-vision models into misclassifying defective equipment as healthy."
+                  },
+                  {
+                        "key": "B",
+                        "text": "Model weight extraction querying public wind turbine APIs at high scale",
+                        "exp": "Incorrect. Model extraction steals model logic through high-volume API queries rather than physically altering visual inputs on turbine blades."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Prompt jailbreaking bypassing text-based turbine safety compliance scripts",
+                        "exp": "Incorrect. Jailbreaking manipulates conversational LLMs via crafted prompts rather than deceiving an optical image classifier with decals."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Shadow AI data leakage exposing blade schematics to consumer chatbots",
+                        "exp": "Incorrect. Shadow AI leakage involves staff pasting proprietary records into public AI tools rather than deceiving field inspection cameras."
+                  }
+            ],
+            "correct": [
+                  "A"
+            ],
+            "overall": "Under SY0-801 Objective 2.6 (AI Security), adversarial evasion modifies real-world or digital inputs (such as adversarial stickers or perturbations) at inference time to force misclassifications by ML detectors."
+      },
+      {
+            "id": 7,
+            "domain": "Security Architecture",
+            "type": "multi",
+            "framework": "SY0-801 Domain 3.0",
+            "question": "A FinTech firm deploys a cloud-hosted payment API behind edge security appliances. Which two controls directly protect the API from Layer 7 exploits and prevent sensitive credit-card numbers from leaving via corporate email? (Choose two.)",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "A RAID 5 disk array protecting the API server against single-drive hardware loss",
+                        "exp": "Incorrect. RAID improves local disk fault tolerance but cannot filter HTTP attacks or inspect outbound email content."
+                  },
+                  {
+                        "key": "B",
+                        "text": "A stateless packet filter blocking inbound UDP traffic on ephemeral high ports",
+                        "exp": "Incorrect. Basic L3/L4 packet filters cannot inspect decrypted HTTP payloads or detect sensitive PAN patterns in emails."
+                  },
+                  {
+                        "key": "C",
+                        "text": "An authoritative NTP server synchronizing timestamps across branch routers",
+                        "exp": "Incorrect. Time synchronization supports log correlation rather than blocking Layer 7 web attacks or email data leaks."
+                  },
+                  {
+                        "key": "D",
+                        "text": "A Web Application Firewall inspecting HTTP payloads for SQLi and XSS signatures",
+                        "exp": "Correct. A WAF operates at Layer 7 to block malformed requests, injection attacks, and OWASP API abuse patterns."
+                  },
+                  {
+                        "key": "E",
+                        "text": "A Data Loss Prevention engine scanning outbound SMTP traffic for PAN patterns",
+                        "exp": "Correct. DLP policies inspect outbound channels using regex and Luhn checks to block unauthorized cardholder data transmission."
+                  }
+            ],
+            "correct": [
+                  "D",
+                  "E"
+            ],
+            "overall": "WAFs defend web applications and APIs at Layer 7 against injection and protocol abuse, whereas DLP inspects data in motion (such as outbound email) to prevent sensitive data exfiltration."
+      },
+      {
+            "id": 8,
+            "domain": "Security Architecture",
+            "type": "single",
+            "framework": "SY0-801 Domain 3.0",
+            "question": "A university medical center hosts its patient EHR portal in a public cloud IaaS environment, while keeping its high-throughput genomic sequencing cluster inside an on-premises basement data center connected via dedicated fiber. What deployment model is this?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "A pure Software-as-a-Service model where the hospital manages zero VMs",
+                        "exp": "Incorrect. Managing IaaS instances and local genomic clusters entails substantial customer infrastructure control beyond SaaS."
+                  },
+                  {
+                        "key": "B",
+                        "text": "A hybrid cloud combining on-premises private compute with public cloud services",
+                        "exp": "Correct. Hybrid architectures link private local infrastructure and public cloud environments into a coordinated operational model."
+                  },
+                  {
+                        "key": "C",
+                        "text": "A multicloud deployment spanning AWS and Azure exclusively without local racks",
+                        "exp": "Incorrect. Multicloud describes multiple public cloud providers, whereas this setup bridges local racks with one public cloud."
+                  },
+                  {
+                        "key": "D",
+                        "text": "A fully air-gapped enclave with zero external WAN, fiber, or public cloud connectivity",
+                        "exp": "Incorrect. Dedicated fiber links to public cloud IaaS directly contradict an air-gapped network design."
+                  }
+            ],
+            "correct": [
+                  "B"
+            ],
+            "overall": "Hybrid cloud models combine dedicated on-premises infrastructure with public cloud resources, allowing healthcare institutions to place latency-sensitive or massive local datasets on site while scaling portals in the cloud."
+      },
+      {
+            "id": 9,
+            "domain": "Security Architecture",
+            "type": "single",
+            "framework": "SY0-801 Domain 3.0",
+            "question": "During peak holiday traffic, an online retailer routes customer checkout sessions through a cloud-hosted platform that terminates TLS, enforces Web Application Firewall rules, applies zero-trust device posture checks for remote merchandisers, and steers traffic across regional data centers. Which architecture best describes this unified cloud service?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "An isolated air-gapped jump host enclave dedicated exclusively to retail administrators",
+                        "exp": "Incorrect. Air-gapped enclaves lack direct internet connectivity and do not provide cloud-delivered WAN routing, WAF inspection, or edge TLS termination."
+                  },
+                  {
+                        "key": "B",
+                        "text": "A legacy perimeter DMZ built on static hardware router access control lists in one region",
+                        "exp": "Incorrect. Static router ACLs in a single on-premises DMZ cannot deliver cloud-native WAF, SD-WAN steering, and continuous zero-trust posture checks."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Secure Access Service Edge unifying SD-WAN routing and cloud security",
+                        "exp": "Correct. SASE converges SD-WAN connectivity with cloud-delivered security services such as ZTNA, SWG, CASB, and edge inspection."
+                  },
+                  {
+                        "key": "D",
+                        "text": "An active-passive cold recovery datacenter awaiting manual DNS failover during holiday spikes",
+                        "exp": "Incorrect. Cold disaster recovery sites sit offline until an outage and do not inspect live holiday traffic or enforce zero-trust access."
+                  }
+            ],
+            "correct": [
+                  "C"
+            ],
+            "overall": "SY0-801 Security Architecture covers Secure Access Service Edge (SASE), which integrates SD-WAN networking with cloud-delivered security controls including Zero Trust Network Access (ZTNA), firewall-as-a-service, and web inspection."
+      },
+      {
+            "id": 10,
+            "domain": "Security Operations",
+            "type": "multi",
+            "framework": "SY0-801 Domain 4.0",
+            "question": "A corporate bank hardens its teller workstations and branch network monitoring stack. Which two technical controls enforce application allowlisting and authenticated network telemetry collection? (Choose two.)",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "Configuring AppLocker policies permitting only digitally signed corporate binaries",
+                        "exp": "Correct. Application allowlisting blocks unauthorized executables and scripts from running regardless of filename."
+                  },
+                  {
+                        "key": "B",
+                        "text": "Deploying SNMPv3 with authPriv encryption to poll branch switch metrics",
+                        "exp": "Correct. SNMPv3 authPriv authenticates polling requests and encrypts payloads, replacing cleartext community strings."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Enabling Telnet management interfaces on branch distribution switches",
+                        "exp": "Incorrect. Telnet transmits administrative credentials in plaintext and violates basic endpoint and infrastructure hardening."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Allowing local tellers administrative rights to install browser plugins freely",
+                        "exp": "Incorrect. Local admin rights bypass allowlisting principles and let users install unvetted extensions or malware."
+                  },
+                  {
+                        "key": "E",
+                        "text": "Configuring syslog servers to drop NTP timestamps on incoming alerts",
+                        "exp": "Incorrect. Stripping or desynchronizing timestamps breaks cross-system event correlation in the SIEM."
+                  }
+            ],
+            "correct": [
+                  "A",
+                  "B"
+            ],
+            "overall": "Endpoint hardening leverages application allowlisting (e.g., signed binaries only), while secure operational monitoring replaces legacy protocols with encrypted, authenticated telemetry such as SNMPv3."
+      },
+      {
+            "id": 11,
+            "domain": "Security Operations",
+            "type": "single",
+            "framework": "SY0-801 Domain 4.0",
+            "question": "A hospital issues corporate smartphones exclusively to on-call trauma physicians for clinical paging and EHR access, prohibiting personal apps and allowing full device wipe upon loss. Which mobile deployment model fits this policy?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "Bring Your Own Device (BYOD) permitting unrestricted consumer smartphone app store installs",
+                        "exp": "Incorrect. BYOD describes employee-owned hardware with personal use, conflicting with hospital ownership and strict work-only locking."
+                  },
+                  {
+                        "key": "B",
+                        "text": "A shared guest tablet pool with anonymous auto-login enabled at the nurse station",
+                        "exp": "Incorrect. Anonymous shared logins destroy individual clinical audit trails and violate healthcare accountability standards."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Corporate-Owned, Business-Only (COBO) enforced through full Mobile Device Management",
+                        "exp": "Correct. COBO devices are enterprise-owned, locked to approved clinical apps via MDM, and eligible for full remote wipe."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Choose Your Own Device (CYOD) with zero remote wipe or passcode enforcement",
+                        "exp": "Incorrect. Leaving clinical devices without wipe or lock controls risks severe HIPAA breaches when a phone is misplaced."
+                  }
+            ],
+            "correct": [
+                  "C"
+            ],
+            "overall": "Mobile deployment models include BYOD (personal device), COPE (corporate-owned, personally enabled), and COBO (corporate-owned, business-only), each enforced via MDM/UEM or MAM."
+      },
+      {
+            "id": 12,
+            "domain": "Security Operations",
+            "type": "single",
+            "framework": "SY0-801 Domain 4.0",
+            "question": "A retail SOC receives thousands of low-fidelity alerts every weekend because a fulfillment warehouse scanner triggers repetitive false-positive outbound connection warnings in the SIEM. Which action should the SOC engineer take first to improve detection quality without losing visibility?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "Disable the SIEM correlation engine across the entire fulfillment warehouse VLAN permanently",
+                        "exp": "Incorrect. Disabling SIEM correlation across an entire VLAN creates a major blind spot and hides genuine lateral movement or malware beacons."
+                  },
+                  {
+                        "key": "B",
+                        "text": "Delete historical NetFlow telemetry logs from the core fulfillment switch stack nightly",
+                        "exp": "Incorrect. Deleting NetFlow logs destroys forensic evidence and does not address the root cause of noisy SIEM correlation rules."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Deploy an unauthenticated external vulnerability scan against all warehouse barcode scanners",
+                        "exp": "Incorrect. Unauthenticated scanning checks exposed ports and banners but does not tune noisy SIEM alert logic or reduce false positives."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Tune the SIEM correlation rule using verified scanner allowlist parameters",
+                        "exp": "Correct. Alert tuning refines rule thresholds and excludes validated scanner destinations so real anomalies surface clearly without blind spots."
+                  }
+            ],
+            "correct": [
+                  "D"
+            ],
+            "overall": "In SY0-801 Security Operations, SIEM alert tuning reduces alert fatigue by refining thresholds and scoping out verified benign behavior while preserving full telemetry and logging for genuine threats."
+      },
+      {
+            "id": 13,
+            "domain": "Security Operations",
+            "type": "single",
+            "framework": "SY0-801 Domain 4.0",
+            "question": "A hydroelectric utility needs to monitor legacy programmable logic controllers (PLCs) on an operational technology subnet for unauthorized firmware uploads and anomalous Modbus commands. Running active vulnerability scanners previously caused a controller watchdog reboot. Which monitoring method ensures safety?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "Authenticated aggressive port-sweep vulnerability scanning during peak generation",
+                        "exp": "Incorrect. Active port sweeps and credential probes can crash fragile real-time OT controllers and disrupt power generation."
+                  },
+                  {
+                        "key": "B",
+                        "text": "Automated SOAR endpoint agent deployment directly onto proprietary field PLCs",
+                        "exp": "Incorrect. Proprietary embedded PLCs typically run real-time OS firmware that cannot host standard IT EDR or SOAR agents."
+                  },
+                  {
+                        "key": "C",
+                        "text": "Passive network sensor monitoring via SPAN or optical TAP ports",
+                        "exp": "Correct. Passive OT network monitoring inspects mirrored Modbus/DNP3 traffic from TAP or SPAN ports with zero active packets sent to PLCs."
+                  },
+                  {
+                        "key": "D",
+                        "text": "Scheduled weekly penetration test fuzzing directed at RTU serial gateway ports",
+                        "exp": "Incorrect. Fuzzing live industrial controllers risks bricking field devices or triggering unintended physical relay trips."
+                  }
+            ],
+            "correct": [
+                  "C"
+            ],
+            "overall": "SY0-801 OT Monitoring & Asset Discovery stresses passive traffic inspection via network TAPs/SPAN ports rather than active scanning, avoiding latency spikes or crashes on sensitive ICS/PLC hardware."
+      },
+      {
+            "id": 14,
+            "domain": "Security Program Management and Oversight",
+            "type": "single",
+            "framework": "SY0-801 Domain 5.0",
+            "question": "A bank's CISO publishes a mandatory document stating 'All internet-facing authentication systems must enforce phishing-resistant MFA,' leaving technical configuration specifics to another document. Which governance artifact is this?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "A technical server baseline listing specific Windows Registry hardening keys",
+                        "exp": "Incorrect. Baselines define exact minimum configuration settings for specific platforms rather than organization-wide mandates."
+                  },
+                  {
+                        "key": "B",
+                        "text": "A high-level security policy establishing mandatory organizational intent",
+                        "exp": "Correct. Policies define mandatory management expectations and objectives, whereas standards and procedures supply exact specs."
+                  },
+                  {
+                        "key": "C",
+                        "text": "A step-by-step standard operating procedure (SOP) for enrolling YubiKeys",
+                        "exp": "Incorrect. Procedures provide granular click-by-click execution instructions for administrators or end users."
+                  },
+                  {
+                        "key": "D",
+                        "text": "An optional guideline recommending best-effort cryptographic choices",
+                        "exp": "Incorrect. Guidelines are non-mandatory recommendations rather than enforceable requirements ('must enforce')."
+                  }
+            ],
+            "correct": [
+                  "B"
+            ],
+            "overall": "Governance artifacts follow a hierarchy: Policies set mandatory strategic rules, Standards/Baselines specify required technical parameters, Procedures (SOPs) give step-by-step instructions, and Guidelines offer advisory recommendations."
+      },
+      {
+            "id": 15,
+            "domain": "Security Program Management and Oversight",
+            "type": "single",
+            "framework": "SY0-801 Domain 5.0",
+            "question": "A hospital information security team publishes a step-by-step document detailing exact commands and screen clicks help-desk technicians must execute when provisioning a clinician's MFA token. Which governance document type is this?",
+            "options": [
+                  {
+                        "key": "A",
+                        "text": "A Standard Operating Procedure (SOP) providing repeatable step-by-step instructions",
+                        "exp": "Correct. Procedures/SOPs define exact operational steps staff follow to execute policies and standards consistently."
+                  },
+                  {
+                        "key": "B",
+                        "text": "An advisory security guideline offering optional password creation tips",
+                        "exp": "Incorrect. Guidelines give non-mandatory best-practice suggestions rather than standardized operational instructions."
+                  },
+                  {
+                        "key": "C",
+                        "text": "A formal Business Associate Agreement signed with an external cloud provider",
+                        "exp": "Incorrect. BAAs are binding legal contracts governing third-party PHI handling, not internal help-desk enrollment steps."
+                  },
+                  {
+                        "key": "D",
+                        "text": "An enterprise Acceptable Use Policy setting broad board-approved principles",
+                        "exp": "Incorrect. Policies articulate high-level organizational mandates rather than granular click-by-click technician tasks."
+                  }
+            ],
+            "correct": [
+                  "A"
+            ],
+            "overall": "Within governance hierarchies, Procedures (SOPs) provide concrete step-by-step operational instructions that implement high-level Policies and technical Standards."
+      }
+];
+
+    const CFG = window.QUIZ_CONFIG || {};
+    let idx = 0;
+    let selected = new Set();
+    let submitted = false;
+    let answers = [];
+    let startTime = 0;
+    let timerHandle = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function applyConfigLinks() {
+      if (CFG.githubRepoUrl) {
+        $("nav-repo").href = CFG.githubRepoUrl;
+        $("btn-study-guide").href = CFG.githubRepoUrl;
+      }
+      if (CFG.companionQuizUrl) {
+        $("nav-companion").href = CFG.companionQuizUrl;
+      }
+    }
+
+    function startQuiz() {
+      idx = 0;
+      answers = [];
+      startTime = Date.now();
+      $("screen-start").classList.add("hidden");
+      $("screen-results").classList.add("hidden");
+      $("screen-quiz").classList.remove("hidden");
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(() => {
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        $("q-timer").textContent = formatTime(elapsed);
+      }, 1000);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[idx];
+      selected = new Set();
+      submitted = false;
+      $("q-counter").textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+      $("q-domain").textContent = q.domain;
+      $("q-type").classList.toggle("hidden", q.type !== "multi");
+      $("progress-fill").style.width = `${((idx) / QUESTIONS.length) * 100}%`;
+      $("q-text").textContent = q.question;
+      $("feedback-box").classList.add("hidden");
+      $("feedback-box").innerHTML = "";
+      $("btn-submit").disabled = true;
+      $("btn-submit").classList.remove("hidden");
+      $("btn-next").classList.add("hidden");
+
+      const list = $("options-list");
+      list.innerHTML = "";
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        btn.dataset.key = opt.key;
+        btn.innerHTML = `<span class="opt-key">${opt.key}</span><span>${opt.text}</span>`;
+        btn.addEventListener("click", () => toggleOption(opt.key, q.type));
+        list.appendChild(btn);
+      });
+    }
+
+    function toggleOption(key, type) {
+      if (submitted) return;
+      if (type === "single") {
+        selected.clear();
+        selected.add(key);
+      } else {
+        if (selected.has(key)) selected.delete(key);
+        else if (selected.size < 2) selected.add(key);
+      }
+      document.querySelectorAll(".option-btn").forEach((b) => {
+        b.classList.toggle("selected", selected.has(b.dataset.key));
+      });
+      const required = type === "multi" ? 2 : 1;
+      $("btn-submit").disabled = selected.size !== required;
+    }
+
+    function checkAnswer() {
+      if (submitted) return;
+      submitted = true;
+      const q = QUESTIONS[idx];
+      const userArr = Array.from(selected).sort();
+      const corrArr = [...q.correct].sort();
+      const isRight = userArr.length === corrArr.length && userArr.every((v, i) => v === corrArr[i]);
+      answers.push({ id: q.id, domain: q.domain, selected: userArr, correct: corrArr, isRight });
+
+      document.querySelectorAll(".option-btn").forEach((b) => {
+        b.disabled = true;
+        const k = b.dataset.key;
+        if (corrArr.includes(k)) b.classList.add("correct");
+        else if (selected.has(k)) b.classList.add("wrong");
+      });
+
+      const fb = $("feedback-box");
+      fb.classList.remove("hidden");
+      fb.innerHTML = `
+        <div class="feedback-header ${isRight ? "ok" : "bad"}">
+          <span>${isRight ? "✓ Correct!" : `✗ Incorrect — Correct Answer: ${corrArr.join(", ")}`}</span>
+          <span class="fw-badge">${q.framework}</span>
+        </div>
+        <p class="overall-exp">${q.overall}</p>
+        <ul class="opt-exp-list">
+          ${q.options.map((o) => `<li class="${corrArr.includes(o.key) ? "is-correct" : ""}"><strong>${o.key}:</strong> ${o.exp}</li>`).join("")}
+        </ul>
+      `;
+
+      $("btn-submit").classList.add("hidden");
+      $("btn-next").classList.remove("hidden");
+      $("btn-next").textContent = idx === QUESTIONS.length - 1 ? "View Diagnostic Results →" : "Next Question →";
+      $("progress-fill").style.width = `${((idx + 1) / QUESTIONS.length) * 100}%`;
+    }
+
+    function nextQuestion() {
+      if (idx < QUESTIONS.length - 1) {
+        idx++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      if (timerHandle) clearInterval(timerHandle);
+      const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+      $("screen-quiz").classList.add("hidden");
+      $("screen-results").classList.remove("hidden");
+
+      const totalCorrect = answers.filter((a) => a.isRight).length;
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      const scaled = Math.round(100 + (pct / 100) * 800);
+
+      $("score-ring").style.setProperty("--pct", `${pct}%`);
+      $("score-pct").textContent = `${pct}%`;
+      $("score-raw").textContent = `${totalCorrect} / ${QUESTIONS.length}`;
+      $("time-summary").textContent = `Estimated SY0-801 Scaled Score: ~${scaled} / 900 (Passing: 750) • Completed in ${formatTime(elapsedSec)}`;
+
+      const badge = $("verdict-badge");
+      if (pct >= 80) {
+        badge.className = "verdict-badge verdict-pass";
+        badge.textContent = "STRONG READINESS";
+        $("verdict-title").textContent = "You're tracking above the SY0-801 passing bar!";
+        $("verdict-desc").textContent = "Sharpen your exam pacing with full 90-minute timed simulations to lock in a first-try pass.";
+      } else if (pct >= 67) {
+        badge.className = "verdict-badge verdict-close";
+        badge.textContent = "BORDERLINE — CLOSE TO PASSING";
+        $("verdict-title").textContent = "You have a solid foundation—close the domain gaps below.";
+        $("verdict-desc").textContent = "Target any domain below 75% and drill timed 75-question scenario tests before booking your $404 Security+ voucher.";
+      } else {
+        badge.className = "verdict-badge verdict-low";
+        badge.textContent = "NEEDS TARGETED PREP";
+        $("verdict-title").textContent = "Great baseline diagnostic—now focus on high-weight domains.";
+        $("verdict-desc").textContent = "Focus on Security Operations (27%) and Threats/AI Security (24%) and review every option explanation below.";
+      }
+
+      // Domain breakdown
+      const domEl = $("domain-breakdown");
+      domEl.innerHTML = "";
+      DOMAINS.forEach((d) => {
+        const dAns = answers.filter((a) => a.domain === d);
+        const dOk = dAns.filter((a) => a.isRight).length;
+        const dPct = dAns.length ? Math.round((dOk / dAns.length) * 100) : 0;
+        const color = dPct >= 75 ? "var(--green)" : dPct >= 50 ? "var(--amber)" : "var(--red)";
+        const row = document.createElement("div");
+        row.className = "dom-row";
+        row.innerHTML = `
+          <div class="dom-top">
+            <span>${d}</span>
+            <span style="color:${color}">${dOk}/${dAns.length} (${dPct}%)</span>
+          </div>
+          <div class="dom-bar"><div class="dom-fill" style="width:${dPct}%;background:${color};"></div></div>
+        `;
+        domEl.appendChild(row);
+      });
+
+      // Dynamic Udemy CTA from config.js
+      const cta = $("udemy-cta");
+      const hasUrl = CFG.udemyUrl && CFG.udemyUrl !== "TBD" && CFG.udemyUrl.startsWith("http");
+      if (hasUrl) {
+        const couponHtml = CFG.couponCode
+          ? `<div class="coupon-pill">Coupon: <strong>${CFG.couponCode}</strong>${CFG.couponExpiry ? ` • Valid through ${CFG.couponExpiry}` : ""} (${CFG.promoPrice || "$12.99"})</div>`
+          : "";
+        cta.innerHTML = `
+          <h3>Ready for All ${CFG.totalPaidQuestions || 450} SY0-801 Scenario Questions?</h3>
+          <p>Get <strong>${CFG.totalPaidTests || 6} full-length, timed 90-minute practice exams</strong> with detailed explanations for every single option across all 5 official SY0-801 domains including the new Objective 2.6 AI Security risks.</p>
+          ${couponHtml}
+          <div class="btn-row">
+            <a class="btn" href="${CFG.udemyUrl}" target="_blank" rel="noopener">Unlock All ${CFG.totalPaidQuestions || 360} Questions on Udemy &rarr;</a>
+          </div>
+        `;
+      } else {
+        cta.innerHTML = `
+          <h3>Full ${CFG.totalPaidQuestions || 450}-Question CompTIA Security+ (SY0-801) Practice Exams</h3>
+          <p>6 full-length, timed 60-minute practice tests (zero overlap with this diagnostic) are launching soon on Udemy. Star the GitHub study guide to grab the launch discount coupon as soon as it goes live.</p>
+          <div class="btn-row">
+            <a class="btn" href="${CFG.githubRepoUrl || '#'}" target="_blank" rel="noopener">Star Study Guide on GitHub for Launch Coupon &rarr;</a>
+          </div>
+        `;
+      }
+
+      // Companion cross-link
+      $("companion-box").innerHTML = `
+        <div>
+          <div style="font-size:0.78rem;color:var(--accent);font-weight:700;text-transform:uppercase;">Companion Free Quiz</div>
+          <div style="font-weight:700;margin-top:2px;">${CFG.companionRepoTitle || "CompTIA CySA+ (CS0-004) Study Guide & Quiz"}</div>
+        </div>
+        <a class="btn btn-secondary" href="${CFG.companionQuizUrl || '#'}" target="_blank" rel="noopener">Try CySA+ Quiz &rarr;</a>
+      `;
+
+      // Review list
+      const rev = $("review-container");
+      rev.classList.add("hidden");
+      rev.innerHTML = `<h3 style="margin-bottom:8px;">Detailed Answer Review</h3>` + QUESTIONS.map((q, i) => {
+        const a = answers[i];
+        return `
+          <div class="review-item">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:0.84rem;margin-bottom:6px;">
+              <span style="color:var(--accent);font-weight:700;">Q${q.id} • ${q.domain}</span>
+              <span style="color:${a.isRight ? "var(--green)" : "var(--red)"};font-weight:700;">${a.isRight ? "✓ Correct" : `✗ Yours: ${a.selected.join(", ")} | Correct: ${a.correct.join(", ")}`}</span>
+            </div>
+            <p style="font-weight:600;margin-bottom:8px;font-size:0.95rem;">${q.question}</p>
+            <p style="font-size:0.88rem;color:#cbd5e1;">${q.overall}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    $("btn-start").addEventListener("click", startQuiz);
+    $("btn-submit").addEventListener("click", checkAnswer);
+    $("btn-next").addEventListener("click", nextQuestion);
+    $("btn-retake").addEventListener("click", startQuiz);
+    $("btn-review").addEventListener("click", () => {
+      const rev = $("review-container");
+      rev.classList.toggle("hidden");
+      $("btn-review").textContent = rev.classList.contains("hidden") ? "Review All 15 Answers" : "Hide Answer Review";
+    });
+    $("btn-copy").addEventListener("click", async () => {
+      const totalCorrect = answers.filter((a) => a.isRight).length;
+      const pct = Math.round((totalCorrect / QUESTIONS.length) * 100);
+      const summary = `I scored ${totalCorrect}/15 (${pct}%) on the free CompTIA Security+ (SY0-801) Diagnostic Quiz! Try it: https://maansinghsidhu.github.io/comptia-security-plus-sy0-801-study-guide/`;
+      try {
+        await navigator.clipboard.writeText(summary);
+        $("btn-copy").textContent = "Copied!";
+        setTimeout(() => ($("btn-copy").textContent = "Copy Score Summary"), 2000);
+      } catch {
+        prompt("Copy your score summary:", summary);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if ($("screen-quiz").classList.contains("hidden")) return;
+      const q = QUESTIONS[idx];
+      const map = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+      if (!submitted && map[e.key] && q.options.some((o) => o.key === map[e.key])) {
+        toggleOption(map[e.key], q.type);
+      } else if (e.key === "Enter") {
+        if (!submitted && !$("btn-submit").disabled) checkAnswer();
+        else if (submitted) nextQuestion();
+      }
+    });
+
+    applyConfigLinks();
+  </script>
+</body>
+</html>
